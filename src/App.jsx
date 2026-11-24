@@ -6,6 +6,9 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import ProductListing from "./pages/ProductListing";
 import ProductDetails from "./pages/ProductDetails";
+import About from "./pages/About";
+import RecipeListing from "./pages/RecipeListing";
+import Contact from "./pages/Contact";
 
 function Placeholder({ title }) {
   return (
@@ -25,10 +28,10 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<ProductListing />} />
         <Route path="/product/:slug" element={<ProductDetails />} />
-        <Route path="/recipes" element={<Placeholder title="Recipes" />} />
+        <Route path="/recipes" element={<RecipeListing />} />
         <Route path="/recipe/:slug" element={<Placeholder title="Recipe Details" />} />
-        <Route path="/about" element={<Placeholder title="About Us" />} />
-        <Route path="/contact" element={<Placeholder title="Contact Us" />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/faq" element={<Placeholder title="FAQ" />} />
       </Routes>
 
