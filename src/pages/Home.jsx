@@ -6,6 +6,7 @@ const categories = [
     id: 1,
     name: "Soy Sauces",
     slug: "soy-sauces",
+    image: "/images/products/SoyaSauces.webp",
   },
   {
     id: 2,
@@ -67,9 +68,17 @@ function Home() {
               className="category-card"
               key={category.id}
             >
-              <div className="image-placeholder category-image">
-                placeholder
-              </div>
+              {category.image ? (
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="category-image"
+                />
+              ) : (
+                <div className="image-placeholder category-image">
+                  placeholder
+                </div>
+              )}
 
               <h3>{category.name}</h3>
             </Link>
@@ -109,9 +118,28 @@ function Home() {
           {featuredProducts.map((product) => (
             <article className="featured-card" key={product.id}>
 
-              <div className="image-placeholder featured-image">
-                placeholder
-              </div>
+              <Link
+                to={`/product/${product.slug}`}
+                className="featured-image-link"
+              >
+                {product.previewImage ? (
+                  <img
+                    src={product.previewImage}
+                    alt={product.name}
+                    className="featured-image"
+                  />
+                ) : product.image ? (
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="featured-image"
+                  />
+                ) : (
+                  <div className="image-placeholder featured-image">
+                    Product Image
+                  </div>
+                )}
+              </Link>
 
               <div className="featured-info">
                 <h3>{product.name}</h3>

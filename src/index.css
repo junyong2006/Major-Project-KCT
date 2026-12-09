@@ -205,9 +205,16 @@ button {
   padding: 8px;
 }
 
+.featured-image-link {
+  display: block;
+  width: 100%;
+}
+
 .featured-image {
-  height: 180px;
-  margin-bottom: 10px;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  display: block;
 }
 
 .featured-info h3 {
@@ -236,6 +243,13 @@ button {
   max-width: 1200px;
   margin: auto;
   padding: 35px 5% 70px;
+
+  background-image: url("");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 .products-heading {
@@ -1862,4 +1876,457 @@ button {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
+}
+
+/* =====================================
+   PRODUCT PAGE - BUY NOW BUTTON
+===================================== */
+
+.product-buy-now-button {
+  display: inline-block;
+  width: 100%;
+  max-width: 280px;
+  padding: 13px 25px;
+  margin-top: 20px;
+  background: #343a40;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.product-buy-now-button:hover {
+  background: #555d64;
+}
+
+/* =====================================
+   RECIPE LISTING - PRODUCT LINKS
+===================================== */
+
+.recipe-image-placeholder {
+  position: relative;
+  overflow: hidden;
+}
+
+.recipe-image-placeholder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.recipe-image-placeholder span {
+  position: relative;
+  z-index: 0;
+}
+
+.recipe-card-description {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #626a70;
+  margin: 8px 0 10px;
+}
+
+.recipe-linked-products {
+  margin: 12px 0;
+  padding-top: 10px;
+  border-top: 1px solid #d9dcdf;
+}
+
+.recipe-linked-products h4 {
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.recipe-product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.recipe-product-link {
+  display: inline-block;
+  background: #edf0f2;
+  border: 1px solid #d9dcdf;
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+.recipe-product-link:hover {
+  background: #dfe3e6;
+  text-decoration: underline;
+}
+
+.no-linked-products {
+  font-size: 10px;
+  color: #899198;
+}
+
+/* =====================================
+   PRODUCT PAGE - RELATED RECIPES
+===================================== */
+
+.product-related-recipes {
+  margin-top: 55px;
+}
+
+.product-related-recipes h2,
+.recipe-used-products h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.related-recipes-description {
+  font-size: 12px;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.related-recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.related-recipe-card {
+  border: 1px solid #d9dcdf;
+  padding: 8px;
+  min-width: 0;
+}
+
+.related-recipe-image {
+  height: 160px;
+  background: #edf0f2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.related-recipe-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+.related-recipe-image span {
+  position: absolute;
+  color: #899198;
+  font-size: 10px;
+}
+
+.related-recipe-info {
+  padding: 12px 5px 5px;
+}
+
+.related-recipe-info h3 {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.related-recipe-info p {
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+.related-recipe-link,
+.all-recipes-link {
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.all-recipes-link {
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.no-related-recipes {
+  font-size: 12px;
+  color: #777;
+  padding: 20px;
+  background: #edf0f2;
+}
+
+/* =====================================
+   RECIPE DETAILS PAGE
+===================================== */
+
+.recipe-details-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px 5% 60px;
+}
+
+.recipe-breadcrumb {
+  font-size: 11px;
+  color: #899198;
+  margin-bottom: 30px;
+}
+
+.recipe-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.recipe-details-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 35px;
+  align-items: center;
+}
+
+.recipe-details-image {
+  height: 350px;
+  background: #edf0f2;
+  border: 1px solid #d9dcdf;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.recipe-details-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+.recipe-details-image span {
+  position: absolute;
+  color: #899198;
+  font-size: 11px;
+}
+
+.recipe-details-information h1 {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.recipe-details-information>p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.recipe-details-category {
+  font-size: 11px !important;
+  color: #777;
+}
+
+.recipe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  margin-top: 25px;
+}
+
+.recipe-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.recipe-meta strong {
+  font-size: 11px;
+}
+
+.recipe-meta span {
+  font-size: 12px;
+}
+
+.recipe-instructions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 30px;
+  margin-top: 45px;
+}
+
+.recipe-ingredients,
+.recipe-method {
+  background: #edf0f2;
+  padding: 25px;
+}
+
+.recipe-ingredients h2,
+.recipe-method h2 {
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+.recipe-ingredients ul,
+.recipe-method ol {
+  padding-left: 20px;
+}
+
+.recipe-ingredients li,
+.recipe-method li {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.recipe-used-products {
+  margin-top: 50px;
+}
+
+.recipe-used-products>p {
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.recipe-used-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.recipe-used-product-card {
+  border: 1px solid #d9dcdf;
+  padding: 8px;
+  min-width: 0;
+}
+
+.recipe-used-product-image {
+  height: 160px;
+  background: #edf0f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.recipe-used-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.recipe-used-product-image span {
+  position: absolute;
+  font-size: 10px;
+  color: #899198;
+}
+
+.recipe-used-product-card h3 {
+  font-size: 13px;
+  margin: 12px 5px 8px;
+}
+
+.recipe-used-product-card>a:last-child {
+  display: block;
+  font-size: 11px;
+  margin: 0 5px 8px;
+  text-decoration: underline;
+}
+
+.recipe-not-found {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 400px;
+  margin: 0 auto;
+  padding: 60px 5%;
+}
+
+@media (max-width: 800px) {
+
+  .related-recipes-grid,
+  .recipe-used-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recipe-details-main {
+    gap: 20px;
+  }
+
+  .recipe-details-image {
+    height: 280px;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .related-recipes-grid,
+  .recipe-used-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .recipe-details-page {
+    padding: 20px 4% 40px;
+  }
+
+  .recipe-details-main,
+  .recipe-instructions-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recipe-details-image {
+    height: 250px;
+  }
+
+  .recipe-details-information h1 {
+    font-size: 23px;
+  }
+
+  .recipe-instructions-layout {
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .recipe-ingredients,
+  .recipe-method {
+    padding: 20px;
+  }
+
+  .product-buy-now-button {
+    max-width: 100%;
+  }
+}
+
+.instagram-recipe-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 13px 22px;
+  background: #343a40;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.instagram-recipe-link:hover {
+  background: #555d64;
+}
+
+.recipe-card-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.category-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
 }

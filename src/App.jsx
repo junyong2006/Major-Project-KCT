@@ -9,6 +9,7 @@ import ProductDetails from "./pages/ProductDetails";
 import About from "./pages/About";
 import RecipeListing from "./pages/RecipeListing";
 import Contact from "./pages/Contact";
+import RecipeDetails from "./pages/RecipeDetails";
 
 function Placeholder({ title }) {
   return (
@@ -29,7 +30,7 @@ function App() {
         <Route path="/products" element={<ProductListing />} />
         <Route path="/product/:slug" element={<ProductDetails />} />
         <Route path="/recipes" element={<RecipeListing />} />
-        <Route path="/recipe/:slug" element={<Placeholder title="Recipe Details" />} />
+        <Route path="/recipe/:slug" element={<RecipeDetails />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/faq" element={<Placeholder title="FAQ" />} />

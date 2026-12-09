@@ -85,9 +85,11 @@ function RecipeListing() {
                   to={`/recipe/${recipe.slug}`}
                   className="recipe-image-link"
                 >
-                  <div className="recipe-image-placeholder">
-                    <span>RECIPE PHOTO</span>
-                  </div>
+                  <img
+                    src={recipe.image}
+                    alt={recipe.title}
+                    className="recipe-card-image"
+                  />
                 </Link>
 
                 <div className="recipe-card-content">

@@ -1,7 +1,9 @@
 
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+
 import products from "../data/products";
+import recipes from "../data/recipes";
 
 function ProductDetails() {
   const { slug } = useParams();
@@ -12,8 +14,6 @@ function ProductDetails() {
     product?.image || ""
   );
 
-  const [selectedPack, setSelectedPack] = useState("");
-  const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("Description");
 
   if (!product) {
@@ -26,16 +26,16 @@ function ProductDetails() {
     );
   }
 
+
   const productImages =
     product.images?.length > 0
       ? product.images
       : [product.image].filter(Boolean);
 
-  const packagingOptions = Array.isArray(product.packaging)
-    ? product.packaging
-    : product.packaging
-      ? [product.packaging]
-      : [];
+
+  const relatedRecipes = recipes.filter((recipe) =>
+    (recipe.productIds || []).includes(product.id)
+  );
 
   const tabs = [
     "Description",
@@ -43,14 +43,6 @@ function ProductDetails() {
     "Storage",
     "Nutrition",
   ];
-
-  function getPackagingLabel(option) {
-    if (typeof option === "string") {
-      return option;
-    }
-
-    return option.label || option.size || option.name || "";
-  }
 
   function renderTabContent() {
     switch (activeTab) {
@@ -61,13 +53,6 @@ function ProductDetails() {
               {product.description ||
                 "Product information and specifications to be confirmed with KCT."}
             </p>
-
-            {product.purchase && (
-              <p className="additional-product-info">
-                <strong>Purchase information:</strong>{" "}
-                {product.purchase}
-              </p>
-            )}
 
             {product.halal && (
               <p className="additional-product-info">
@@ -118,7 +103,7 @@ function ProductDetails() {
         if (!product.nutrition || product.nutrition.length === 0) {
           return (
             <p>
-              Nutritional information to be confirmed with KCT.
+              Information to be confirmed.
             </p>
           );
         }
@@ -152,19 +137,6 @@ function ProductDetails() {
     }
   }
 
-  function handleEnquiry() {
-    if (packagingOptions.length > 0 && !selectedPack) {
-      alert("Please select a pack size first.");
-      return;
-    }
-
-    alert(
-      `Enquiry for ${product.name}\n` +
-      `Pack size: ${selectedPack || "Not specified"}\n` +
-      `Quantity: ${quantity}`
-    );
-  }
-
   return (
     <main className="product-details-page">
 
@@ -191,7 +163,9 @@ function ProductDetails() {
               />
             ) : null}
 
-            <span>{product.image}</span>
+            {!selectedImage && (
+              <span>PRODUCT IMAGE</span>
+            )}
           </div>
 
           <div className="product-thumbnails">
@@ -218,7 +192,7 @@ function ProductDetails() {
                   {image ? (
                     <img src={image} alt="" />
                   ) : (
-                    <span>placeholders</span>
+                    <span>IMAGE</span>
                   )}
                 </button>
               );
@@ -248,72 +222,14 @@ function ProductDetails() {
               "Product overview and description. Include packaging, taste profile and suggested uses."}
           </p>
 
-          <div className="product-option-group">
-
-            <label htmlFor="pack-size">
-              Pack size / variants
-            </label>
-
-            <select
-              id="pack-size"
-              value={selectedPack}
-              onChange={(event) =>
-                setSelectedPack(event.target.value)
-              }
-            >
-              <option value="">Select pack size</option>
-
-              {packagingOptions.map((option, index) => {
-                const label = getPackagingLabel(option);
-
-                return (
-                  <option key={index} value={label}>
-                    {label}
-                  </option>
-                );
-              })}
-            </select>
-
-          </div>
-
-          <div className="product-option-group">
-
-            <label>Quantity</label>
-
-            <div className="quantity-selector">
-
-              <button
-                onClick={() =>
-                  setQuantity((current) =>
-                    Math.max(1, current - 1)
-                  )
-                }
-                aria-label="Decrease quantity"
-              >
-                −
-              </button>
-
-              <span>{quantity}</span>
-
-              <button
-                onClick={() =>
-                  setQuantity((current) => current + 1)
-                }
-                aria-label="Increase quantity"
-              >
-                +
-              </button>
-
-            </div>
-
-          </div>
-
-          <button
-            className="product-enquiry-button"
-            onClick={handleEnquiry}
+          <a
+            href="https://kct.sg/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="product-buy-now-button"
           >
-            Enquire / Add to Cart
-          </button>
+            Buy Now
+          </a>
 
         </div>
 
@@ -342,6 +258,72 @@ function ProductDetails() {
         <div className="product-tab-content">
           {renderTabContent()}
         </div>
+
+      </section>
+
+      <section className="product-related-recipes">
+
+        <h2>Recipes Using This Product</h2>
+
+        <p className="related-recipes-description">
+          Discover recipes that use this KCT product.
+        </p>
+
+        {relatedRecipes.length > 0 ? (
+          <div className="related-recipes-grid">
+
+            {relatedRecipes.map((recipe) => (
+              <article
+                className="related-recipe-card"
+                key={recipe.id}
+              >
+
+                <Link to={`/recipe/${recipe.slug}`}>
+                  <div className="related-recipe-image">
+
+                    {recipe.image && (
+                      <img
+                        src={recipe.image}
+                        alt={recipe.title}
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none";
+                        }}
+                      />
+                    )}
+
+                    <span>RECIPE PHOTO</span>
+
+                  </div>
+                </Link>
+
+                <div className="related-recipe-info">
+
+                  <h3>{recipe.title}</h3>
+
+                  <p>{recipe.category}</p>
+
+                  <Link
+                    to={`/recipe/${recipe.slug}`}
+                    className="related-recipe-link"
+                  >
+                    View Recipe &gt;
+                  </Link>
+
+                </div>
+
+              </article>
+            ))}
+
+          </div>
+        ) : (
+          <p className="no-related-recipes">
+            No recipes are currently linked to this product.
+          </p>
+        )}
+
+        <Link to="/recipes" className="all-recipes-link">
+          View All Recipes &gt;
+        </Link>
 
       </section>
 

@@ -1,86 +1,68 @@
+
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import products from "../data/products";
 
-const categories = [
-  "All products",
-  "Soy sauce",
-  "Cooking sauces",
-  "Chilli & condiments",
-  "Other products",
-];
-
-const PRODUCTS_PER_PAGE = 9;
-
 function ProductListing() {
+
+  const categoryGroups = {
+    "soy-sauces": (product) =>
+      /soy|soya/i.test(product.category || ""),
+
+    "cooking-sauces": (product) =>
+      /cooking/i.test(product.category || ""),
+
+    condiments: (product) =>
+      /condiment|chilli|chili/i.test(product.category || ""),
+
+    "other-products": (product) =>
+      !/soy|soya|cooking|condiment|chilli|chili/i.test(
+        product.category || ""
+      ),
+  };
+
+  const [searchTerm, setSearchTerm] = useState("");
   const [searchParams] = useSearchParams();
-
-  const categoryFromUrl = searchParams.get("category");
-
-  const initialCategory = {
-    "soy-sauces": "Soy sauce",
-    "cooking-sauces": "Cooking sauces",
-    condiments: "Chilli & condiments",
-    "other-products": "Other products",
-  }[categoryFromUrl] || "All products";
-
-  const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] =
-    useState(initialCategory);
-  const [sortBy, setSortBy] = useState("featured");
+  const [selectedCategory, setSelectedCategory] = useState(
+    searchParams.get("category") || "All Products"
+  );
   const [availableOnly, setAvailableOnly] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [sortOption, setSortOption] = useState("featured");
+
+  const categories = useMemo(() => {
+    const uniqueCategories = [
+      ...new Set(products.map((product) => product.category))
+    ];
+
+    return ["All Products", ...uniqueCategories];
+  }, []);
 
   const filteredProducts = useMemo(() => {
     let result = [...products];
 
-    if (search.trim()) {
-      const keyword = search.toLowerCase();
+    if (searchTerm.trim()) {
+      const search = searchTerm.toLowerCase();
 
       result = result.filter((product) =>
         [
           product.name,
           product.nameZh,
           product.category,
-          product.id,
-        ].some((value) =>
-          String(value || "").toLowerCase().includes(keyword)
+          product.id
+        ].some((field) =>
+          String(field || "").toLowerCase().includes(search)
         )
       );
     }
 
-    if (selectedCategory !== "All products") {
-      result = result.filter((product) => {
-        const category = product.category.toLowerCase();
-
-        switch (selectedCategory) {
-          case "Soy sauce":
-            return category.includes("soy");
-
-          case "Cooking sauces":
-            return category.includes("sauce") &&
-              !category.includes("soy");
-
-          case "Chilli & condiments":
-            return (
-              category.includes("chilli") ||
-              category.includes("chili") ||
-              category.includes("condiment")
-            );
-
-          case "Other products":
-            return !(
-              category.includes("soy") ||
-              category.includes("sauce") ||
-              category.includes("chilli") ||
-              category.includes("chili") ||
-              category.includes("condiment")
-            );
-
-          default:
-            return true;
-        }
-      });
+    if (selectedCategory !== "All Products") {
+      if (categoryGroups[selectedCategory]) {
+        result = result.filter(categoryGroups[selectedCategory]);
+      } else {
+        result = result.filter(
+          (product) => product.category === selectedCategory
+        );
+      }
     }
 
     if (availableOnly) {
@@ -89,94 +71,65 @@ function ProductListing() {
       );
     }
 
-    if (sortBy === "name-asc") {
+    if (sortOption === "name-asc") {
       result.sort((a, b) => a.name.localeCompare(b.name));
-    } else if (sortBy === "name-desc") {
+    } else if (sortOption === "name-desc") {
       result.sort((a, b) => b.name.localeCompare(a.name));
     }
 
     return result;
-  }, [search, selectedCategory, sortBy, availableOnly]);
-
-  const totalPages = Math.ceil(
-    filteredProducts.length / PRODUCTS_PER_PAGE
-  );
-
-  const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
-
-  const displayedProducts = filteredProducts.slice(
-    startIndex,
-    startIndex + PRODUCTS_PER_PAGE
-  );
-
-  function handleCategoryChange(category) {
-    setSelectedCategory(category);
-    setCurrentPage(1);
-  }
-
-  function handleSearchChange(value) {
-    setSearch(value);
-    setCurrentPage(1);
-  }
-
-  function handleSortChange(value) {
-    setSortBy(value);
-    setCurrentPage(1);
-  }
+  }, [searchTerm, selectedCategory, availableOnly, sortOption]);
 
   return (
     <main className="products-page">
 
       <section className="products-heading">
+        <div className="breadcrumb">
+          <Link to="/">Home</Link>
+          <span>/</span>
+          <span>Products</span>
+        </div>
+
         <h1>Our Products</h1>
 
-        <p className="breadcrumb">
-          <Link to="/">Home</Link> / Products
+        <p>
+          Explore our range of quality products from Kwong Cheong Thye.
         </p>
       </section>
 
       <section className="products-toolbar">
-
         <input
           type="text"
           className="product-search"
-          placeholder="Search by product name..."
-          value={search}
-          onChange={(event) =>
-            handleSearchChange(event.target.value)
-          }
+          placeholder="Search products..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
         />
 
         <select
           className="product-sort"
-          value={sortBy}
-          onChange={(event) =>
-            handleSortChange(event.target.value)
-          }
+          value={sortOption}
+          onChange={(e) => setSortOption(e.target.value)}
         >
-          <option value="featured">Sort by: Featured</option>
+          <option value="featured">Featured</option>
           <option value="name-asc">Name: A to Z</option>
           <option value="name-desc">Name: Z to A</option>
         </select>
-
       </section>
 
       <section className="products-layout">
 
         <aside className="products-sidebar">
-
-          <h2>Categories</h2>
+          <h3>Categories</h3>
 
           <ul className="category-list">
             {categories.map((category) => (
               <li key={category}>
                 <button
-                  className={
-                    selectedCategory === category
-                      ? "category-filter selected"
-                      : "category-filter"
-                  }
-                  onClick={() => handleCategoryChange(category)}
+                  type="button"
+                  className={`category-filter ${selectedCategory === category ? "active" : ""
+                    }`}
+                  onClick={() => setSelectedCategory(category)}
                 >
                   {category}
                 </button>
@@ -185,59 +138,58 @@ function ProductListing() {
           </ul>
 
           <div className="availability-filter">
-            <h3>Filters / Availability</h3>
-
             <label>
               <input
                 type="checkbox"
                 checked={availableOnly}
-                onChange={(event) => {
-                  setAvailableOnly(event.target.checked);
-                  setCurrentPage(1);
-                }}
+                onChange={(e) => setAvailableOnly(e.target.checked)}
               />
-
-              Available products
+              Available products only
             </label>
           </div>
-
         </aside>
 
         <div className="products-results">
 
-          <p className="results-count">
-            Showing {displayedProducts.length} of{" "}
-            {filteredProducts.length} products
-          </p>
+          <div className="results-count">
+            Showing {filteredProducts.length} products
+          </div>
 
-          {displayedProducts.length > 0 ? (
+          {filteredProducts.length > 0 ? (
             <div className="products-grid">
-
-              {displayedProducts.map((product) => (
+              {filteredProducts.map((product) => (
                 <article
                   className="catalogue-product-card"
                   key={product.id}
                 >
-
-                  <Link to={`/product/${product.slug}`}>
-                    <div className="catalogue-product-image">
+                  <Link
+                    to={`/product/${product.slug}`}
+                    className="catalogue-product-image"
+                  >
+                    {product.previewImage ? (
                       <img
-                        src={product.image}
+                        src={product.previewImage}
                         alt={product.name}
-                        onError={(event) => {
-                          event.currentTarget.style.display = "none";
-                        }}
                       />
-
-                      <span>{product.image}</span>
-                    </div>
+                    ) : (
+                      <div className="product-image-placeholder">
+                        <span>Product Image</span>
+                      </div>
+                    )}
                   </Link>
 
                   <div className="catalogue-product-info">
+                    <span className="product-category">
+                      {product.category}
+                    </span>
 
                     <h3>{product.name}</h3>
 
-                    <p>{product.description}</p>
+                    {product.nameZh && (
+                      <p className="product-chinese-name">
+                        {product.nameZh}
+                      </p>
+                    )}
 
                     <Link
                       to={`/product/${product.slug}`}
@@ -245,74 +197,32 @@ function ProductListing() {
                     >
                       View Details
                     </Link>
-
                   </div>
-
                 </article>
               ))}
-
             </div>
           ) : (
             <div className="no-products">
               <h3>No products found</h3>
-              <p>Try changing your search or category filters.</p>
+              <p>
+                Try changing your search term or category filters.
+              </p>
 
               <button
+                type="button"
                 onClick={() => {
-                  setSearch("");
-                  setSelectedCategory("All products");
+                  setSearchTerm("");
+                  setSelectedCategory("All Products");
                   setAvailableOnly(false);
-                  setCurrentPage(1);
+                  setSortOption("featured");
                 }}
               >
                 Clear Filters
               </button>
             </div>
           )}
-
-          {totalPages > 1 && (
-            <div className="products-pagination">
-
-              <button
-                disabled={currentPage === 1}
-                onClick={() =>
-                  setCurrentPage((page) => page - 1)
-                }
-              >
-                Previous
-              </button>
-
-              {Array.from(
-                { length: totalPages },
-                (_, index) => index + 1
-              ).map((page) => (
-                <button
-                  key={page}
-                  className={
-                    currentPage === page ? "current-page" : ""
-                  }
-                  onClick={() => setCurrentPage(page)}
-                >
-                  {page}
-                </button>
-              ))}
-
-              <button
-                disabled={currentPage === totalPages}
-                onClick={() =>
-                  setCurrentPage((page) => page + 1)
-                }
-              >
-                Next
-              </button>
-
-            </div>
-          )}
-
         </div>
-
       </section>
-
     </main>
   );
 }
