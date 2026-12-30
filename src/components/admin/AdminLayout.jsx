@@ -1,0 +1,28 @@
+import { Outlet } from "react-router-dom";
+
+import AdminSidebar from "./AdminSidebar";
+import AdminHeader from "./AdminHeader";
+
+import "../../admin.css";
+
+function AdminLayout() {
+    return (
+        <div className="admin-layout">
+
+            <AdminSidebar />
+
+            <div className="admin-main-area">
+
+                <AdminHeader />
+
+                <main className="admin-page-content">
+                    <Outlet />
+                </main>
+
+            </div>
+
+        </div>
+    );
+}
+
+export default AdminLayout;
